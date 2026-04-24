@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Selma Fit">
+<title>Selma Fit</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf8f5;
+  --surface: #ffffff;
+  --surface2: #fef3ee;
+  --surface3: #fde8e0;
+  --rose: #e8607a;
+  --rose-light: #fce8ec;
+  --rose-mid: #f4a0b0;
+  --peach: #f97850;
+  --peach-light: #fff0eb;
+  --mauve: #9b6b9b;
+  --mauve-light: #f3eaf3;
+  --sage: #7aab8a;
+  --sage-light: #eaf4ee;
+  --gold: #d4956a;
+  --gold-light: #fdf0e8;
+  --text: #2d1f2d;
+  --text2: #8a7080;
+  --text3: #c4b0bc;
+  --border: rgba(180,120,140,0.12);
+  --border2: rgba(180,120,140,0.22);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 4px 24px rgba(180,80,100,0.08);
+  --shadow-sm: 0 2px 12px rgba(180,80,100,0.06);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;overflow:hidden}
+
+/* APP SHELL */
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#screen{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:88px;scroll-behavior:smooth}
+#screen::-webkit-scrollbar{display:none}
+
+/* BOTTOM NAV */
+#nav{position:fixed;bottom:0;left:0;right:0;height:76px;background:rgba(253,248,245,0.96);backdrop-filter:blur(24px);border-top:1px solid var(--border2);display:flex;align-items:center;justify-content:space-around;padding:0 6px 8px;z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 14px;border-radius:14px;cursor:pointer;transition:all 0.2s;background:none;border:none;color:var(--text3);min-width:60px}
+.nav-item.active{color:var(--rose)}
+.nav-item.active .nav-pill{background:var(--rose-light)}
+.nav-pill{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.nav-icon{font-size:19px;line-height:1}
+.nav-label{font-size:10px;font-weight:600;letter-spacing:0.02em}
+
+/* PAGES */
+.page{display:none}.page.active{display:block}
+
+/* HEADER */
+.page-header{padding:52px 20px 8px}
+.page-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--text);letter-spacing:-0.01em}
+.page-sub{font-size:13px;color:var(--text2);margin-top:3px;font-weight:500}
+
+/* ============ DASHBOARD ============ */
+.hero-card{margin:12px 16px;background:linear-gradient(135deg,#e8607a 0%,#c44060 60%,#9b4080 100%);border-radius:24px;padding:22px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(232,96,122,0.35)}
+.hero-card::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:rgba(255,255,255,0.1);border-radius:50%}
+.hero-card::after{content:'';position:absolute;bottom:-20px;left:40px;width:100px;height:100px;background:rgba(255,255,255,0.07);border-radius:50%}
+.hero-greeting{font-size:12px;color:rgba(255,255,255,0.75);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px}
+.hero-name{font-family:'Playfair Display',serif;font-size:26px;color:#fff;font-weight:700;margin-bottom:14px}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end}
+.hero-weight-block{}
+.hero-weight-label{font-size:11px;color:rgba(255,255,255,0.7);margin-bottom:2px}
+.hero-weight{font-family:'Playfair Display',serif;font-size:44px;font-weight:700;color:#fff;line-height:1;letter-spacing:-0.02em}
+.hero-weight-unit{font-size:18px;font-weight:400;opacity:0.8}
+.hero-goal-block{text-align:right}
+.hero-goal-label{font-size:11px;color:rgba(255,255,255,0.7);margin-bottom:2px}
+.hero-goal-val{font-family:'Playfair Display',serif;font-size:22px;color:#fff;font-weight:700}
+.hero-remaining{font-size:11px;color:rgba(255,255,255,0.75);margin-top:1px}
+.hero-progress{margin-top:16px}
+.hero-progress-track{height:5px;background:rgba(255,255,255,0.25);border-radius:3px;overflow:hidden}
+.hero-progress-fill{height:100%;background:#fff;border-radius:3px;transition:width 1s ease}
+.hero-progress-labels{display:flex;justify-content:space-between;margin-top:5px}
+.hero-progress-labels span{font-size:10px;color:rgba(255,255,255,0.65)}
+
+.today-banner{margin:0 16px 10px;background:var(--gold-light);border:1.5px solid rgba(212,149,106,0.3);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden}
+.today-banner::before{content:'✦';position:absolute;right:16px;top:12px;font-size:20px;color:rgba(212,149,106,0.3)}
+.today-tag{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.today-session-name{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:10px}
+.today-ex-list{display:flex;flex-direction:column;gap:5px}
+.today-ex-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);font-weight:500}
+.today-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+.steps-widget{margin:0 16px 10px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+.steps-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.steps-label{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.steps-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--text);line-height:1}
+.steps-goal-txt{text-align:right;font-size:12px;color:var(--text2);font-weight:500}
+.steps-goal-num{font-family:'Playfair Display',serif;font-size:20px;color:var(--text2)}
+.steps-bar-track{height:8px;background:var(--surface3);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.steps-bar-fill{height:100%;border-radius:4px;transition:width 0.8s ease}
+.steps-note{font-size:12px;color:var(--text2);font-weight:500}
+
+.metrics-section-label{padding:4px 16px 8px;font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--text2)}
+.metrics-scroll{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px;margin-bottom:10px}
+.metric-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:14px;box-shadow:var(--shadow-sm)}
+.metric-card.mc-bad{border-color:rgba(232,96,122,0.3);background:linear-gradient(135deg,#fff,#fef0f2)}
+.metric-card.mc-warn{border-color:rgba(212,149,106,0.3);background:linear-gradient(135deg,#fff,#fdf5ef)}
+.metric-card.mc-good{border-color:rgba(122,171,138,0.3);background:linear-gradient(135deg,#fff,#f0f7f2)}
+.mc-label{font-size:11px;color:var(--text2);font-weight:600;margin-bottom:6px}
+.mc-value{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1}
+.mc-trend{font-size:11px;margin-top:4px;font-weight:600}
+.tr-bad{color:var(--rose)}.tr-good{color:var(--sage)}.tr-warn{color:var(--gold)}
+
+/* ============ PLANNING ============ */
+.week-selector{display:flex;gap:8px;padding:8px 16px 12px;overflow-x:auto}
+.week-selector::-webkit-scrollbar{display:none}
+.week-chip{flex-shrink:0;padding:8px 18px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--surface);color:var(--text2);white-space:nowrap;transition:all 0.2s}
+.week-chip.active{background:var(--rose);border-color:var(--rose);color:#fff;box-shadow:0 4px 16px rgba(232,96,122,0.3)}
+
+.days-container{padding:0 16px;display:flex;flex-direction:column;gap:10px}
+.day-item{background:var(--surface);border:1.5px solid var(--border2);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm)}
+.day-item.di-done{border-color:rgba(122,171,138,0.4);background:linear-gradient(135deg,#fff,#f5faf7)}
+.day-item.di-today{border-color:rgba(232,96,122,0.5);background:linear-gradient(135deg,#fff,#fff5f7)}
+.day-item.di-warn{border-color:rgba(212,149,106,0.4);background:linear-gradient(135deg,#fff,#fdf7f2)}
+.day-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.day-date{font-size:13px;color:var(--text2);font-weight:600;margin-bottom:2px}
+.day-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text)}
+.day-chip{font-size:11px;font-weight:700;padding:5px 12px;border-radius:20px;white-space:nowrap}
+.chip-done{background:var(--sage-light);color:var(--sage)}
+.chip-today{background:var(--rose-light);color:var(--rose)}
+.chip-soon{background:var(--surface2);color:var(--text2)}
+.chip-warn{background:var(--gold-light);color:var(--gold)}
+.day-body{display:none;padding:0 16px 14px;border-top:1px solid var(--border)}
+.day-body.open{display:block}
+.ex-row{display:flex;justify-content:space-between;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border)}
+.ex-row:last-child{border-bottom:none}
+.ex-name{font-size:13px;color:var(--text);font-weight:600}
+.ex-tip{font-size:11px;color:var(--text2);margin-top:2px;line-height:1.4}
+.ex-sets{font-size:12px;font-weight:700;text-align:right;flex-shrink:0;margin-left:10px;color:var(--rose)}
+.day-note{margin-top:10px;padding:10px 13px;border-radius:12px;font-size:12px;line-height:1.5;font-weight:500}
+.dn-good{background:var(--sage-light);color:#4a7a5a}
+.dn-warn{background:var(--gold-light);color:#8a5a30}
+.dn-info{background:var(--mauve-light);color:#6a4a7a}
+
+/* ============ NUTRITION ============ */
+.macro-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 16px 12px}
+.macro-pill{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-sm);padding:12px 8px;text-align:center;box-shadow:var(--shadow-sm)}
+.macro-num{font-family:'Playfair Display',serif;font-size:19px;font-weight:700}
+.macro-unit{font-size:10px;color:var(--text2);margin-top:2px;font-weight:600}
+
+.day-scroller{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto}
+.day-scroller::-webkit-scrollbar{display:none}
+.ds-btn{flex-shrink:0;padding:7px 15px;border-radius:18px;font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border2);background:var(--surface);color:var(--text2);white-space:nowrap;transition:all 0.15s}
+.ds-btn.active{background:var(--rose);border-color:var(--rose);color:#fff}
+
+.meal-card-n{margin:0 16px 10px;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
+.meal-time-n{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--rose);margin-bottom:3px}
+.meal-name-n{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px}
+.meal-item-n{font-size:13px;color:var(--text2);padding:4px 0;border-bottom:1px solid var(--border);font-weight:500}
+.meal-item-n:last-child{border-bottom:none}
+.nutri-day-header{display:flex;justify-content:space-between;align-items:center;padding:0 16px 10px}
+.nutri-day-note{font-size:12px;color:var(--text2);font-weight:500;flex:1;padding-right:10px;line-height:1.4}
+.nutri-kcal{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--rose);white-space:nowrap}
+
+/* ============ SUIVI ============ */
+.suivi-wrap{padding:0 16px}
+.suivi-section{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+.suivi-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:14px}
+.suivi-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}
+.suivi-row:last-child{border-bottom:none}
+.suivi-label{font-size:13px;color:var(--text2);font-weight:500}
+.suivi-input{background:var(--surface2);border:1.5px solid var(--border2);border-radius:10px;padding:7px 11px;font-size:14px;color:var(--text);font-family:'Nunito',sans-serif;width:110px;text-align:right;outline:none;font-weight:600;transition:border-color 0.2s}
+.suivi-input:focus{border-color:var(--rose)}
+.save-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--rose),#c44060);color:#fff;border:none;border-radius:var(--radius-sm);font-family:'Playfair Display',serif;font-size:17px;font-weight:700;cursor:pointer;margin-top:4px;box-shadow:0 4px 16px rgba(232,96,122,0.35);letter-spacing:0.02em;transition:opacity 0.2s}
+.save-btn:active{opacity:0.85}
+.history-entry{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.history-entry:last-child{border-bottom:none}
+.he-date{font-size:12px;color:var(--text2);font-weight:600}
+.he-weight{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.he-trend{font-size:12px;font-weight:700}
+.he-bad{color:var(--rose)}.he-good{color:var(--sage)}.he-neutral{color:var(--text3)}
+
+/* TOAST */
+#toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--rose),#c44060);color:#fff;padding:11px 22px;border-radius:22px;font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:200;white-space:nowrap;box-shadow:0 4px 16px rgba(232,96,122,0.4)}
+#toast.show{opacity:1}
+
+/* DECORATIVE PETAL */
+.petal{position:absolute;border-radius:50% 50% 50% 0;background:rgba(232,96,122,0.06);transform:rotate(-45deg)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="screen">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div style="font-size:12px;color:var(--text2);font-weight:600;margin-bottom:2px" id="dash-date"></div>
+        <div class="page-title">Bonjour Selma ✨</div>
+        <div class="page-sub">Semaine 2 · Programme Elevate You</div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-greeting">Ton poids aujourd'hui</div>
+        <div class="hero-row">
+          <div class="hero-weight-block">
+            <div class="hero-weight" id="dash-weight">81.1 <span class="hero-weight-unit">kg</span></div>
+          </div>
+          <div class="hero-goal-block">
+            <div class="hero-goal-label">Objectif</div>
+            <div class="hero-goal-val">71.1 kg</div>
+            <div class="hero-remaining" id="dash-remaining">encore 10 kg</div>
+          </div>
+        </div>
+        <div class="hero-progress">
+          <div class="hero-progress-track"><div class="hero-progress-fill" id="dash-progress" style="width:2%"></div></div>
+          <div class="hero-progress-labels"><span>81.1 kg · départ</span><span>71.1 kg · objectif</span></div>
+        </div>
+      </div>
+
+      <div class="today-banner" id="today-banner">
+        <div class="today-tag">Programme du jour</div>
+        <div class="today-session-name" id="today-session">Chargement...</div>
+        <div class="today-ex-list" id="today-exs"></div>
+      </div>
+
+      <div class="steps-widget">
+        <div class="steps-top">
+          <div>
+            <div class="steps-label">Pas aujourd'hui</div>
+            <div class="steps-num" id="dash-steps">0</div>
+          </div>
+          <div class="steps-goal-txt">
+            <div>Objectif</div>
+            <div class="steps-goal-num">7 000</div>
+          </div>
+        </div>
+        <div class="steps-bar-track"><div class="steps-bar-fill" id="dash-steps-bar" style="width:0%"></div></div>
+        <div class="steps-note" id="dash-steps-note">0% de l'objectif</div>
+      </div>
+
+      <div class="metrics-section-label">Mes données corps</div>
+      <div class="metrics-scroll">
+        <div class="metric-card mc-bad">
+          <div class="mc-label">Graisse viscérale</div>
+          <div class="mc-value" id="m-gv" style="color:var(--rose)">13.6</div>
+          <div class="mc-trend tr-bad">↑ +1.1 · risque santé</div>
+        </div>
+        <div class="metric-card mc-bad">
+          <div class="mc-label">Graisse corp.</div>
+          <div class="mc-value" id="m-gc" style="color:var(--rose)">37.6%</div>
+          <div class="mc-trend tr-bad">↑ +1.9% · élevé</div>
+        </div>
+        <div class="metric-card mc-good">
+          <div class="mc-label">Masse musculaire</div>
+          <div class="mc-value" id="m-mm" style="color:var(--sage)">47.2 kg</div>
+          <div class="mc-trend tr-good">↑ +0.4 kg · bien</div>
+        </div>
+        <div class="metric-card mc-warn">
+          <div class="mc-label">IMC</div>
+          <div class="mc-value" id="m-imc" style="color:var(--gold)">31.7</div>
+          <div class="mc-trend tr-warn">↑ +2.0 · à réduire</div>
+        </div>
+        <div class="metric-card mc-warn">
+          <div class="mc-label">Eau corporelle</div>
+          <div class="mc-value" id="m-eau" style="color:var(--gold)">42.8%</div>
+          <div class="mc-trend tr-bad">↓ -1.4% · trop bas</div>
+        </div>
+        <div class="metric-card mc-good">
+          <div class="mc-label">Métab. basal</div>
+          <div class="mc-value" id="m-mb" style="color:var(--sage)">1455</div>
+          <div class="mc-trend tr-good">↑ +9 kcal · bien</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLANNING -->
+    <div class="page" id="page-planning">
+      <div class="page-header">
+        <div class="page-title">Planning</div>
+        <div class="page-sub">Tes séances · 3 semaines</div>
+      </div>
+      <div class="week-selector">
+        <div class="week-chip active" onclick="switchWeek(1,this)">Sem. 1 · 21–27 avr</div>
+        <div class="week-chip" onclick="switchWeek(2,this)">Sem. 2 · 28 avr–4 mai</div>
+        <div class="week-chip" onclick="switchWeek(3,this)">Sem. 3 · 5–11 mai</div>
+      </div>
+      <div class="days-container" id="days-container"></div>
+    </div>
+
+    <!-- NUTRITION -->
+    <div class="page" id="page-nutrition">
+      <div class="page-header">
+        <div class="page-title">Nutrition</div>
+        <div class="page-sub">Sans gluten · Sans lait de vache · Sans porc</div>
+      </div>
+      <div class="macro-strip">
+        <div class="macro-pill"><div class="macro-num" style="color:var(--rose)">1650</div><div class="macro-unit">kcal/j</div></div>
+        <div class="macro-pill"><div class="macro-num" style="color:var(--mauve)">95g</div><div class="macro-unit">protéines</div></div>
+        <div class="macro-pill"><div class="macro-num" style="color:var(--gold)">160g</div><div class="macro-unit">glucides</div></div>
+        <div class="macro-pill"><div class="macro-num" style="color:var(--sage)">55g</div><div class="macro-unit">lipides</div></div>
+      </div>
+      <div class="day-scroller" id="day-scroller"></div>
+      <div id="meal-content"></div>
+    </div>
+
+    <!-- SUIVI -->
+    <div class="page" id="page-suivi">
+      <div class="page-header">
+        <div class="page-title">Mon suivi</div>
+        <div class="page-sub">Enregistre tes données du jour</div>
+      </div>
+      <div class="suivi-wrap">
+        <div class="suivi-section">
+          <div class="suivi-title">Données du jour</div>
+          <div class="suivi-row"><div class="suivi-label">Poids (kg)</div><input class="suivi-input" type="number" id="inp-poids" step="0.1" placeholder="81.1"></div>
+          <div class="suivi-row"><div class="suivi-label">Pas effectués</div><input class="suivi-input" type="number" id="inp-pas" placeholder="0"></div>
+          <div class="suivi-row"><div class="suivi-label">Eau bue (L)</div><input class="suivi-input" type="number" id="inp-eau-day" step="0.1" placeholder="0.0"></div>
+          <div class="suivi-row"><div class="suivi-label">Séance faite ?</div>
+            <select class="suivi-input" id="inp-seance" style="width:120px">
+              <option value="">—</option><option value="oui">Oui ✓</option><option value="non">Non</option><option value="partielle">Partielle</option>
+            </select>
+          </div>
+          <div class="suivi-row"><div class="suivi-label">Énergie (1–5)</div><input class="suivi-input" type="number" id="inp-energie" min="1" max="5" placeholder="3"></div>
+        </div>
+        <div class="suivi-section">
+          <div class="suivi-title">Balance connectée</div>
+          <div class="suivi-row"><div class="suivi-label">Graisse corp. (%)</div><input class="suivi-input" type="number" id="inp-gc" step="0.1" placeholder="37.6"></div>
+          <div class="suivi-row"><div class="suivi-label">Masse musculaire (kg)</div><input class="suivi-input" type="number" id="inp-mm" step="0.1" placeholder="47.2"></div>
+          <div class="suivi-row"><div class="suivi-label">Eau corporelle (%)</div><input class="suivi-input" type="number" id="inp-eau2" step="0.1" placeholder="42.8"></div>
+          <div class="suivi-row"><div class="suivi-label">Graisse viscérale</div><input class="suivi-input" type="number" id="inp-gv" step="0.1" placeholder="13.6"></div>
+        </div>
+        <button class="save-btn" onclick="saveData()">Enregistrer mes données</button>
+        <div class="suivi-section" style="margin-top:12px">
+          <div class="suivi-title">Historique poids</div>
+          <div id="weight-history"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav id="nav">
+    <button class="nav-item active" onclick="goTo('dashboard',this)">
+      <div class="nav-pill"><div class="nav-icon">🌸</div></div>
+      <div class="nav-label">Accueil</div>
+    </button>
+    <button class="nav-item" onclick="goTo('planning',this)">
+      <div class="nav-pill"><div class="nav-icon">🗓</div></div>
+      <div class="nav-label">Planning</div>
+    </button>
+    <button class="nav-item" onclick="goTo('nutrition',this)">
+      <div class="nav-pill"><div class="nav-icon">🥗</div></div>
+      <div class="nav-label">Nutrition</div>
+    </button>
+    <button class="nav-item" onclick="goTo('suivi',this)">
+      <div class="nav-pill"><div class="nav-icon">📊</div></div>
+      <div class="nav-label">Mon suivi</div>
+    </button>
+  </nav>
+</div>
+<div id="toast"></div>
+
+<script>
+// ─── WEEKS DATA ──────────────────────────────────────────────────────────────
+const WEEKS={
+1:[
+  {date:"Lun 21 avr",type:"sport",title:"Functional full body",status:"done",note:{t:"g",v:"Première séance — bravo pour le démarrage !"},ex:[{n:"Full body fonctionnel",t:"35 min programme complet",s:"35 min + WOD"},{n:"WOD",t:"400m / 40-30-20-15-10 reps",s:"35 min"}]},
+  {date:"Mar 22 avr",type:"sport",title:"Glutes + WOD",status:"done",note:{t:"g",v:"2 séances dos-à-dos — solide pour une reprise !"},ex:[{n:"Barbell Hip Thrust",t:"Dos neutre, poussée des hanches",s:"4×10"},{n:"Bulgarian Split Squat",t:"Haltères légers pour commencer",s:"3×10"},{n:"Romanian Deadlift",t:"Barre proche des jambes, dos droit",s:"4×10"},{n:"WOD 12 min",t:"14/12/10 reps décroissant",s:"12 min"}]},
+  {date:"Mer 23 avr",type:"rest",title:"Repos actif",status:"warn",note:{t:"w",v:"1 612 pas seulement. Essaie d'atteindre 4 000 min les jours de récup."},ex:[{n:"Marche",t:"Objectif 7 000 pas",s:"1 612 ⚠"},{n:"Étirements",t:"Focus jambes et hanches",s:"Optionnel"}]},
+  {date:"Jeu 24 avr",type:"rest",title:"Repos actif",status:"done",note:{t:"g",v:"5 760 pas — belle progression ! Continue comme ça."},ex:[{n:"Marche",t:"Belle progression !",s:"5 760 ✓"},{n:"Hydratation",t:"2L minimum",s:"Priorité"}]},
+  {date:"Ven 25 avr",type:"sport",title:"Haut du corps",status:"today",note:{t:"w",v:"Rappel : mange un vrai repas avant la séance — pas juste 1 kiwi !"},ex:[{n:"Échauffement upper body",t:"Arm circles, band pull apart, shoulder rotation — 8 min",s:"8 min"},{n:"Wide Neutral Grip Pull Down",t:"Poids léger, contraction du dos",s:"3×10"},{n:"Machine Shoulder Press",t:"Siège à hauteur d'épaules",s:"3×10"},{n:"Seated Cable Row",t:"Coudes vers l'arrière, dos droit",s:"3×10"},{n:"WOD — 4 rounds",t:"400m / 12 reps / 10 reps",s:"4 rounds"}]},
+  {date:"Sam 26 avr",type:"cardio",title:"Cardio léger",status:"soon",note:{t:"i",v:"Cardio zone 2 — cible directement la graisse viscérale (13.6 chez toi)."},ex:[{n:"Marche rapide / elliptique",t:"35 min — zone 2 : tu transpires légèrement",s:"35 min"},{n:"Gainage planche",t:"Corps aligné, hanches droites",s:"3×20 sec"},{n:"Objectif pas",t:"7 000 dans la journée",s:"7 000 pas"}]},
+  {date:"Dim 27 avr",type:"rest",title:"Repos total",status:"soon",note:{t:"g",v:"Repos mérité ! Note ton énergie, sommeil, appétit."},ex:[{n:"Repos complet",t:"Les muscles se reconstruisent",s:"Mérité"},{n:"Marche optionnelle",t:"20 min si tu en as envie",s:"Optionnel"}]}
+],
+2:[
+  {date:"Lun 28 avr",type:"sport",title:"Quads + WOD",status:"soon",note:{t:"g",v:"Semaine 2 — ajoute 2,5 à 5 kg sur les exercices bien maîtrisés."},ex:[{n:"Échauffement lower body",t:"Frog squat, pigeon pose, bridge hip raise, cat-cow",s:"8 min"},{n:"Machine Hack Squat",t:"Smith squat si pas de machine",s:"4×10 +2,5kg"},{n:"Dumbbell Lunge",t:"Pas avant, genou à 90°",s:"3×12"},{n:"Leg Press",t:"Pieds hauts sur la plateforme",s:"4×10 +5kg"},{n:"WOD — 15 min",t:"Wall ball 12r / KB swing 12r / Running lunge 12r",s:"3 rounds"}]},
+  {date:"Mar 29 avr",type:"rest",title:"Repos actif",status:"soon",note:{t:"i",v:"Récupération active. Marche + étirements + 2L d'eau."},ex:[{n:"Marche 30-40 min",t:"Après le déjeuner ou le dîner",s:"7 000 pas"},{n:"Étirements",t:"10 min — jambes et hanches",s:"Optionnel"},{n:"Hydratation",t:"2L minimum",s:"Priorité"}]},
+  {date:"Mer 30 avr",type:"sport",title:"Glutes + WOD",status:"soon",note:{t:"g",v:"Même séance que S1 avec plus de charge. Tu connais les mouvements !"},ex:[{n:"Échauffement lower body",t:"Même routine — 8 min",s:"8 min"},{n:"Barbell Hip Thrust",t:"Dos neutre, poussée des hanches",s:"4×10 +5kg"},{n:"Bulgarian Split Squat",t:"Haltères plus lourds si ok",s:"3×10 +2,5kg"},{n:"Romanian Deadlift",t:"Barre proche des jambes",s:"4×10 +2,5kg"},{n:"WOD 12 min AMRAP",t:"14/12/10 reps — tempo plus soutenu",s:"12 min"}]},
+  {date:"Jeu 1 mai",type:"cardio",title:"Cardio zone 2 (férié)",status:"soon",note:{t:"i",v:"Jour férié = sortie dehors ! Ce cardio cible ta graisse viscérale."},ex:[{n:"Marche rapide / elliptique",t:"Zone 2 — tu transpires légèrement mais parles",s:"35-40 min"},{n:"Gainage planche",t:"+5 sec vs semaine 1",s:"3×30 sec"},{n:"Gainage latéral",t:"Nouveau cette semaine",s:"2×20 sec"},{n:"Objectif pas",t:"Jour férié — vise 10 000 pas",s:"10 000 pas"}]},
+  {date:"Ven 2 mai",type:"sport",title:"Haut du corps",status:"soon",note:{t:"g",v:"+1 série sur chaque exercice vs semaine 1. Tu progresses !"},ex:[{n:"Échauffement upper body",t:"8 min — même routine",s:"8 min"},{n:"Wide Neutral Grip Pull Down",t:"Focus contraction du dos",s:"4×10 +1 série"},{n:"Machine Shoulder Press",t:"Siège à hauteur d'épaules",s:"4×10 +1 série"},{n:"Seated Cable Row",t:"Focus omoplates",s:"4×10 +1 série"},{n:"WOD — 4 rounds",t:"Tente de courir si tu marchais S1",s:"4 rounds"}]},
+  {date:"Sam 3 mai",type:"rest",title:"Repos actif + meal prep",status:"soon",note:{t:"i",v:"4 séances cette semaine — repos mérité. Prépare tes repas !"},ex:[{n:"Marche 40 min",t:"Dehors de préférence",s:"7 000 pas"},{n:"Meal prep",t:"2-3 repas à l'avance",s:"Recommandé"},{n:"Étirements",t:"15 min — corps entier",s:"Optionnel"}]},
+  {date:"Dim 4 mai",type:"sport",title:"Full body léger (bonus)",status:"soon",note:{t:"w",v:"Optionnel ! Si fatiguée, remplace par 45 min de marche."},ex:[{n:"Échauffement full body",t:"Prayer squat, frog squat, side plank, cat-cow",s:"8 min"},{n:"Goblet Squat",t:"Haltère devant la poitrine, descente lente",s:"3×12"},{n:"Dumbbell Row",t:"Un genou sur le banc",s:"3×12"},{n:"Plank",t:"Corps aligné, respiration régulière",s:"3×30 sec"},{n:"Pesée + bilan",t:"Note énergie, sommeil, humeur",s:"Le matin"}]}
+],
+3:[
+  {date:"Lun 5 mai",type:"sport",title:"Quads + WOD",status:"soon",note:{t:"g",v:"Semaine 3 — on monte encore. +5 kg sur les machines, focus technique."},ex:[{n:"Échauffement lower body",t:"Frog squat, pigeon pose, bridge hip raise, cat-cow",s:"8 min"},{n:"Machine Hack Squat",t:"Descente contrôlée 3 sec",s:"4×10 +5kg"},{n:"Dumbbell Lunge",t:"Alterner les jambes, haltères plus lourds",s:"4×12 +série"},{n:"Leg Press",t:"Pieds hauts, amplitude complète",s:"4×10 +5kg"},{n:"WOD — 15 min",t:"Wall ball 14r / KB swing 14r / Running lunge 14r",s:"3 rounds +2r"}]},
+  {date:"Mar 6 mai",type:"cardio",title:"Cardio + gainage",status:"soon",note:{t:"i",v:"Ce mardi on ajoute une vraie séance cardio au lieu d'un simple repos."},ex:[{n:"Vélo elliptique ou marche rapide",t:"40 min — zone 2, rythme soutenu",s:"40 min"},{n:"Gainage planche",t:"Progressif — 3 séries",s:"3×35 sec"},{n:"Gainage latéral",t:"Chaque côté",s:"3×25 sec"},{n:"Superman",t:"Renforcement du bas du dos — nouveau",s:"3×12"}]},
+  {date:"Mer 7 mai",type:"sport",title:"Glutes + WOD",status:"soon",note:{t:"g",v:"Troisième semaine de Glutes — tu devrais sentir une vraie différence !"},ex:[{n:"Échauffement lower body",t:"8 min",s:"8 min"},{n:"Barbell Hip Thrust",t:"Amplitude maximale, contraction en haut",s:"4×12 +volume"},{n:"Bulgarian Split Squat",t:"Descente lente, 3 sec",s:"4×10 +2,5kg"},{n:"Romanian Deadlift",t:"Ressentir l'étirement ischio",s:"4×10 +2,5kg"},{n:"Hip Abduction Machine",t:"Nouveau — isolation fessiers",s:"3×15"},{n:"WOD 12 min",t:"14/12/10 reps — tempo maximal",s:"12 min"}]},
+  {date:"Jeu 8 mai",type:"rest",title:"Repos actif",status:"soon",note:{t:"i",v:"Récupération importante après 3 séances en 4 jours."},ex:[{n:"Marche 35 min",t:"Rythme tranquille",s:"7 000 pas"},{n:"Étirements ciblés",t:"Ischio, fessiers, hanches — 15 min",s:"15 min"},{n:"Hydratation",t:"2L minimum + tisane anti-inflammatoire",s:"Priorité"}]},
+  {date:"Ven 9 mai",type:"sport",title:"Haut du corps",status:"soon",note:{t:"g",v:"Semaine 3 haut du corps — on intègre un exercice pour les bras."},ex:[{n:"Échauffement upper body",t:"8 min",s:"8 min"},{n:"Wide Neutral Grip Pull Down",t:"Focus contraction et descente lente",s:"4×10"},{n:"Machine Shoulder Press",t:"Amplitude complète",s:"4×10"},{n:"Seated Cable Row",t:"Tirage jusqu'aux hanches",s:"4×10"},{n:"Dumbbell Bicep Curl",t:"Nouveau — alternez les bras",s:"3×12"},{n:"WOD — 4 rounds",t:"400m / 14 reps / 12 reps — objectif : courir les 400m",s:"4 rounds"}]},
+  {date:"Sam 10 mai",type:"sport",title:"Full body + cardio",status:"soon",note:{t:"g",v:"Séance combinée — une vraie séance de brûlage de graisses !"},ex:[{n:"Échauffement full body",t:"8 min",s:"8 min"},{n:"Goblet Squat",t:"Haltère devant, descente lente",s:"4×12"},{n:"Dumbbell Row",t:"Un genou sur le banc",s:"4×12"},{n:"Hip Thrust au poids du corps",t:"Fessiers serrés en haut",s:"3×15"},{n:"Cardio finisher",t:"10 min elliptique ou marche rapide après la séance",s:"10 min"}]},
+  {date:"Dim 11 mai",type:"rest",title:"Repos + bilan S3",status:"soon",note:{t:"g",v:"Pesée du matin ! 3 semaines de travail — tu peux être fière."},ex:[{n:"Repos total",t:"Récupération complète",s:"Mérité"},{n:"Pesée à jeun",t:"Note le chiffre — compare avec le départ",s:"Le matin"},{n:"Bilan de 3 semaines",t:"Énergie, corps, humeur, habitudes",s:"Important"}]}
+]};
+
+// ─── MEALS DATA ───────────────────────────────────────────────────────────────
+const MEALS=[
+  {day:"Lun 28",kcal:"1700",note:"Jour de salle — glucides augmentés",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol énergie pré-salle",i:["Flocons d'avoine s/gluten (60g) + lait d'amande","1 banane écrasée","2 oeufs brouillés","Café / thé sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Riz poulet légumes",i:["Riz complet (120g cuit)","Poulet grillé (150g) + épices","Brocoli vapeur + huile d'olive","Citron"]},
+    {t:"Collation post-séance",n:"Récupération",i:["Yaourt soja nature","1 banane","Poignée d'amandes (15g)"]},
+    {t:"Dîner 19h30",n:"Léger",i:["Saumon grillé (150g)","Courgettes poêlées","Salade verte + concombre + huile d'olive"]}
+  ]},
+  {day:"Mar 29",kcal:"1550",note:"Jour de repos — glucides réduits le soir",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol léger",i:["2 oeufs à la coque","Flocons d'avoine (40g) + lait d'amande","Fruits rouges (100g)","Thé vert"]},
+    {t:"Déjeuner 12h30",n:"Bowl quinoa",i:["Quinoa (100g cuit)","Thon au naturel (1 boîte)","Poivrons + tomates + épinards","Huile d'olive + citron"]},
+    {t:"Collation 16h",n:"Snack léger",i:["Yaourt coco nature","Noix + amandes (20g)","1 pomme"]},
+    {t:"Dîner 19h",n:"Léger et digeste",i:["Cabillaud vapeur (150g)","Épinards sautés à l'ail","Salade concombre + herbes — sans féculent"]}
+  ]},
+  {day:"Mer 30",kcal:"1700",note:"Jour de salle — même logique que lundi",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol énergie",i:["Flocons d'avoine s/gluten (60g) + lait d'amande","Fruits rouges","2 oeufs brouillés","Café sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Poulet patate douce",i:["Patate douce vapeur (150g)","Poulet grillé (150g) + épices","Haricots verts + courgettes","Huile d'olive"]},
+    {t:"Collation post-séance",n:"Récupération",i:["Yaourt soja + fruits rouges","1 banane","Amandes"]},
+    {t:"Dîner 19h30",n:"Léger",i:["Sardines à l'huile d'olive","Salade verte + tomates","Concombre + citron","2 crackers sans gluten"]}
+  ]},
+  {day:"Jeu 1 mai",kcal:"1600",note:"Cardio + férié — bons gras, anti-inflammatoire",meals:[
+    {t:"Petit-déjeuner 8h",n:"Brunch simple",i:["2 oeufs sur le plat","Avocat (½) + tomates","Fruits rouges (100g)","Café / thé"]},
+    {t:"Déjeuner 13h",n:"Bowl détox",i:["Quinoa + lentilles corail","Thon au naturel","Poivrons + épinards + curcuma","Huile d'olive + citron"]},
+    {t:"Collation 16h",n:"Post-cardio",i:["Yaourt soja nature","Kiwi + amandes","Grand verre d'eau"]},
+    {t:"Dîner 19h",n:"Léger et coloré",i:["Saumon grillé (130g)","Courgettes + tomates rôties","Salade verte + herbes fraîches"]}
+  ]},
+  {day:"Ven 2",kcal:"1700",note:"Jour de salle — petit-déjeuner consistant !",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol complet — PAS 1 kiwi !",i:["Flocons d'avoine (60g) + lait d'amande","2 oeufs brouillés","Fruits rouges ou banane","Café sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Riz poulet légumes",i:["Riz complet (120g)","Poulet (150g) + épices","Poivrons + brocoli","Huile d'olive + citron"]},
+    {t:"Collation post-séance",n:"Récupération rapide",i:["Yaourt soja + fruits rouges","Amandes","Eau"]},
+    {t:"Dîner 19h30",n:"Léger",i:["Thon au naturel","Salade : salade + tomate + concombre + avocat","Huile d'olive + vinaigre de cidre"]}
+  ]},
+  {day:"Sam 3",kcal:"1550",note:"Repos + meal prep — mange varié",meals:[
+    {t:"Petit-déjeuner 8h",n:"Brunch tranquille",i:["Omelette 3 oeufs + épinards","Avocat (½) + tomates cerises","Café / thé vert","1 fruit de saison"]},
+    {t:"Déjeuner 13h",n:"Meal prep bowl",i:["Quinoa + lentilles corail","Légumes rôtis (courgette, poivron, tomate)","Oeuf dur ou thon","Herbes fraîches + citron"]},
+    {t:"Collation 16h",n:"Snack maison",i:["Yaourt soja + fruits rouges","Noix + amandes (20g)"]},
+    {t:"Dîner 19h",n:"Simple et léger",i:["Sardines ou maquereau (1 boîte)","Salade verte + concombre","2 crackers riz/maïs","Infusion le soir"]}
+  ]},
+  {day:"Dim 4",kcal:"1600",note:"Bilan + pesée — mange bien !",meals:[
+    {t:"Petit-déjeuner 7h30",n:"Bol bilan",i:["Flocons d'avoine (50g) + lait d'amande","Fruits rouges + kiwi","2 oeufs brouillés","Café sans sucre"]},
+    {t:"Déjeuner 13h",n:"Repas complet",i:["Poulet ou saumon (150g)","Riz ou patate douce (100g)","Légumes verts vapeur","Huile d'olive + épices"]},
+    {t:"Collation 16h",n:"Légère",i:["Yaourt soja nature","1 pomme ou poire","Amandes"]},
+    {t:"Dîner 19h",n:"Léger — bonne semaine !",i:["Omelette 2 oeufs + légumes","Salade verte + tomates","Tisane / infusion"]}
+  ]},
+  {day:"Lun 5",kcal:"1750",note:"S3 · Salle — charge augmentée = plus d'énergie",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol puissance",i:["Flocons d'avoine s/gluten (70g) + lait d'amande","1 banane + fruits rouges","2 oeufs brouillés + 1 blanc","Café sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Riz poulet avocat",i:["Riz complet (130g cuit)","Poulet grillé (160g) + épices","Avocat (½) + salade","Huile d'olive + citron"]},
+    {t:"Collation post-séance",n:"Récupération optimale",i:["Yaourt soja nature (200g)","1 banane","Amandes + noix (25g)"]},
+    {t:"Dîner 19h30",n:"Léger et protéiné",i:["Saumon grillé (150g)","Épinards sautés + ail","Bouillon de légumes","Tisane camomille"]}
+  ]},
+  {day:"Mar 6",kcal:"1650",note:"S3 · Cardio — énergie modérée, anti-inflammatoire",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol énergisant",i:["Flocons d'avoine (60g) + lait de coco","Fruits rouges (150g)","2 oeufs à la coque","Thé vert"]},
+    {t:"Déjeuner 12h30",n:"Bowl coloré",i:["Quinoa (100g) + pois chiches (50g)","Poulet (130g) ou thon","Poivrons + tomates + concombre","Curcuma + huile d'olive"]},
+    {t:"Collation post-cardio",n:"Légère",i:["Yaourt coco nature","Kiwi + amandes (15g)","Grand verre d'eau"]},
+    {t:"Dîner 19h",n:"Anti-inflammatoire",i:["Saumon ou maquereau (150g)","Brocoli + courgettes vapeur","Salade verte + gingembre","Infusion curcuma + gingembre"]}
+  ]},
+  {day:"Mer 7",kcal:"1750",note:"S3 · Glutes — charge max, bien manger",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol puissance",i:["Flocons d'avoine s/gluten (70g) + lait d'amande","2 oeufs brouillés + 1 blanc","Banane + fruits rouges","Café sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Patate douce poulet",i:["Patate douce (160g)","Poulet (160g) + épices maison","Haricots verts + brocoli","Huile d'olive"]},
+    {t:"Collation post-séance",n:"Récupération",i:["Yaourt soja (200g) + fruits rouges","Banane","Poignée d'amandes"]},
+    {t:"Dîner 19h30",n:"Léger",i:["Thon au naturel","Grande salade composée","Crackers sans gluten (2)","Tisane"]}
+  ]},
+  {day:"Jeu 8",kcal:"1550",note:"S3 · Repos — récupération active",meals:[
+    {t:"Petit-déjeuner 7h",n:"Doux et équilibré",i:["2 oeufs à la coque","Flocons d'avoine (40g) + lait d'amande","Fruits rouges (100g)","Thé vert"]},
+    {t:"Déjeuner 13h",n:"Bowl léger",i:["Quinoa (90g)","Sardines à l'huile d'olive","Épinards + tomates + concombre","Citron + herbes"]},
+    {t:"Collation 16h",n:"Mini snack",i:["Yaourt soja","1 pomme","5 amandes"]},
+    {t:"Dîner 19h",n:"Très léger",i:["Velouté de légumes maison","Oeuf poché ou thon","Salade verte","Infusion valériane (sommeil)"]}
+  ]},
+  {day:"Ven 9",kcal:"1700",note:"S3 · Salle haut du corps + bras",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol complet",i:["Flocons d'avoine (60g) + lait d'amande","2 oeufs brouillés","Fruits rouges + kiwi","Café sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Riz saumon",i:["Riz complet (120g)","Saumon grillé (150g)","Poivrons + courgettes sautés","Huile d'olive + citron"]},
+    {t:"Collation post-séance",n:"Récupération",i:["Yaourt soja + fruits rouges","Banane","Amandes (15g)"]},
+    {t:"Dîner 19h30",n:"Léger",i:["Cabillaud vapeur (150g)","Épinards + ail","Salade verte","Tisane"]}
+  ]},
+  {day:"Sam 10",kcal:"1700",note:"S3 · Full body + cardio — brûlage de graisses !",meals:[
+    {t:"Petit-déjeuner 7h",n:"Bol énergie",i:["Flocons d'avoine (60g) + lait d'amande","2 oeufs brouillés","Banane + fruits rouges","Café sans sucre"]},
+    {t:"Déjeuner 12h30",n:"Bowl complet",i:["Quinoa + lentilles (130g total)","Poulet (150g) + épices","Légumes rôtis (poivron, courgette)","Avocat (½)"]},
+    {t:"Collation post-séance",n:"Récupération",i:["Yaourt soja nature","Kiwi + amandes","Eau"]},
+    {t:"Dîner 19h",n:"Léger — weekend !",i:["Saumon grillé (130g)","Salade composée colorée","Crackers riz (2)","Infusion"]}
+  ]},
+  {day:"Dim 11",kcal:"1600",note:"S3 · Bilan 3 semaines — mange bien !",meals:[
+    {t:"Petit-déjeuner 8h",n:"Brunch bilan",i:["Omelette 3 oeufs + épinards + tomates","Avocat (½)","Fruits rouges + kiwi","Café / thé"]},
+    {t:"Déjeuner 13h",n:"Repas plaisir équilibré",i:["Riz complet ou quinoa","Poulet ou saumon (150g)","Légumes de saison","Huile d'olive + herbes fraîches"]},
+    {t:"Collation 16h",n:"Légère",i:["Yaourt soja nature","1 fruit","Quelques noix"]},
+    {t:"Dîner 19h",n:"Simple et satisfaisant",i:["Thon ou oeufs","Grande salade verte + tomates","2 crackers sans gluten","Tisane / infusion"]}
+  ]}
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let S=JSON.parse(localStorage.getItem('selma-v2')||'{}');
+if(!S.weight) S.weight=81.1;
+if(!S.steps) S.steps=0;
+if(!S.history) S.history=[{date:'24/04',weight:81.1}];
+
+// ─── NAV ──────────────────────────────────────────────────────────────────────
+function goTo(page,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('screen').scrollTop=0;
+}
+
+// ─── DASHBOARD ────────────────────────────────────────────────────────────────
+function initDash(){
+  const days=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  const now=new Date();
+  document.getElementById('dash-date').textContent=days[now.getDay()]+' '+now.getDate()+' '+months[now.getMonth()];
+  const w=parseFloat(S.weight)||81.1;
+  const goal=71.1,start=81.1;
+  const rem=Math.max(0,w-goal).toFixed(1);
+  const pct=Math.max(0,Math.min(100,((start-w)/(start-goal)*100)));
+  document.getElementById('dash-weight').innerHTML=w+' <span class="hero-weight-unit">kg</span>';
+  document.getElementById('dash-remaining').textContent='encore '+rem+' kg';
+  document.getElementById('dash-progress').style.width=pct.toFixed(1)+'%';
+  const st=parseInt(S.steps)||0;
+  const sp=Math.min(100,Math.round(st/7000*100));
+  document.getElementById('dash-steps').textContent=st.toLocaleString('fr');
+  const barColor=sp>=100?'var(--sage)':sp>=60?'var(--gold)':'var(--rose)';
+  document.getElementById('dash-steps-bar').style.width=sp+'%';
+  document.getElementById('dash-steps-bar').style.background=barColor;
+  const msgs=['Allez, bouge-toi !','Continue, tu peux y arriver !','Presque là, un dernier effort !','Objectif atteint ! 🎉'];
+  const mi=sp>=100?3:sp>=70?2:sp>=40?1:0;
+  document.getElementById('dash-steps-note').textContent=sp+'% de l\'objectif — '+msgs[mi];
+  if(S.gc) document.getElementById('m-gc').textContent=S.gc+'%';
+  if(S.mm) document.getElementById('m-mm').textContent=S.mm+' kg';
+  if(S.gv) document.getElementById('m-gv').textContent=S.gv;
+
+  // Today card — S2 day detection (lun 28 apr = today if matching)
+  const todayDays=[
+    {s:"Quads + WOD",ex:["Machine Hack Squat — 4×10","Dumbbell Lunge — 3×12","Leg Press — 4×10","WOD 15 min"]},
+    {s:"Repos actif",ex:["Marche 30-40 min","Étirements — 10 min","2L d'eau"]},
+    {s:"Glutes + WOD",ex:["Barbell Hip Thrust — 4×10","Bulgarian Split Squat — 3×10","Romanian Deadlift — 4×10","WOD 12 min"]},
+    {s:"Cardio zone 2",ex:["Marche rapide / elliptique — 40 min","Gainage planche 3×30 sec","10 000 pas objectif"]},
+    {s:"Haut du corps",ex:["Wide Neutral Grip Pull Down — 4×10","Machine Shoulder Press — 4×10","Seated Cable Row — 4×10","WOD 4 rounds"]},
+    {s:"Repos actif + meal prep",ex:["Marche 40 min","Meal prep semaine","Étirements corps entier"]},
+    {s:"Full body léger",ex:["Goblet Squat — 3×12","Dumbbell Row — 3×12","Plank — 3×30 sec","Bilan de semaine"]}
+  ];
+  const dow=(now.getDay()+6)%7;
+  const td=todayDays[dow]||todayDays[0];
+  document.getElementById('today-session').textContent=td.s;
+  document.getElementById('today-exs').innerHTML=td.ex.map(e=>`<div class="today-ex-row"><div class="today-dot"></div><span>${e}</span></div>`).join('');
+}
+
+// ─── PLANNING ─────────────────────────────────────────────────────────────────
+function switchWeek(w,el){
+  document.querySelectorAll('.week-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderDays(w);
+}
+
+function renderDays(w){
+  const c=document.getElementById('days-container');
+  c.innerHTML='';
+  WEEKS[w].forEach((d,i)=>{
+    const sc={done:'di-done',today:'di-today',warn:'di-warn',soon:''}[d.status]||'';
+    const sl={done:'chip-done',today:'chip-today',warn:'chip-warn',soon:'chip-soon'}[d.status];
+    const sv={done:'Fait ✓',today:"Aujourd'hui",warn:'Attention ⚠',soon:'À venir'}[d.status];
+    const tc={sport:'var(--rose)',cardio:'var(--mauve)',rest:'var(--sage)'}[d.type]||'var(--text2)';
+    const nc={g:'dn-good',w:'dn-warn',i:'dn-info'}[d.note.t];
+    const exRows=d.ex.map(e=>`<div class="ex-row"><div><div class="ex-name">${e.n}</div><div class="ex-tip">${e.t}</div></div><div class="ex-sets">${e.s}</div></div>`).join('');
+    c.innerHTML+=`<div class="day-item ${sc}" onclick="toggleDay(${i})">
+      <div class="day-head">
+        <div><div class="day-date">${d.date}</div><div class="day-title" style="color:${tc}">${d.title}</div></div>
+        <div class="day-chip ${sl}">${sv}</div>
+      </div>
+      <div class="day-body" id="db-${i}">
+        <div style="padding-top:10px">${exRows}</div>
+        <div class="day-note ${nc}">${d.note.v}</div>
+      </div>
+    </div>`;
+  });
+}
+
+function toggleDay(i){document.getElementById('db-'+i).classList.toggle('open')}
+
+// ─── NUTRITION ────────────────────────────────────────────────────────────────
+function initNutrition(){
+  const sc=document.getElementById('day-scroller');
+  sc.innerHTML=MEALS.map((m,i)=>`<button class="ds-btn${i===0?' active':''}" onclick="selectMeal(${i},this)">${m.day}</button>`).join('');
+  renderMeal(0);
+}
+
+function selectMeal(i,el){
+  document.querySelectorAll('.ds-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderMeal(i);
+}
+
+function renderMeal(i){
+  const d=MEALS[i];
+  const mc=document.getElementById('meal-content');
+  mc.innerHTML=`<div class="nutri-day-header"><div class="nutri-day-note">${d.note}</div><div class="nutri-kcal">~${d.kcal} kcal</div></div>`
+    +d.meals.map(m=>`<div class="meal-card-n"><div class="meal-time-n">${m.t}</div><div class="meal-name-n">${m.n}</div>${m.i.map(it=>`<div class="meal-item-n">${it}</div>`).join('')}</div>`).join('');
+}
+
+// ─── SUIVI ────────────────────────────────────────────────────────────────────
+function saveData(){
+  const p=parseFloat(document.getElementById('inp-poids').value);
+  const pas=parseInt(document.getElementById('inp-pas').value);
+  const gc=parseFloat(document.getElementById('inp-gc').value);
+  const mm=parseFloat(document.getElementById('inp-mm').value);
+  const eau2=parseFloat(document.getElementById('inp-eau2').value);
+  const gv=parseFloat(document.getElementById('inp-gv').value);
+  if(!isNaN(p)){
+    S.weight=p;
+    const now=new Date(),ds=now.getDate()+'/'+(now.getMonth()+1);
+    const idx=S.history.findIndex(h=>h.date===ds);
+    if(idx>=0) S.history[idx].weight=p; else S.history.push({date:ds,weight:p});
+    if(S.history.length>30) S.history=S.history.slice(-30);
+  }
+  if(!isNaN(pas)) S.steps=pas;
+  if(!isNaN(gc)) S.gc=gc;
+  if(!isNaN(mm)) S.mm=mm;
+  if(!isNaN(eau2)) S.eau=eau2;
+  if(!isNaN(gv)) S.gv=gv;
+  localStorage.setItem('selma-v2',JSON.stringify(S));
+  initDash();
+  renderHistory();
+  showToast('Données enregistrées ✨');
+  ['inp-poids','inp-pas','inp-gc','inp-mm','inp-eau2','inp-gv','inp-eau-day','inp-energie'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+function renderHistory(){
+  const el=document.getElementById('weight-history');
+  if(!S.history||S.history.length===0){el.innerHTML='<div style="font-size:13px;color:var(--text3);padding:10px 0">Aucune entrée pour l\'instant</div>';return;}
+  el.innerHTML=[...S.history].reverse().slice(0,10).map((h,i,arr)=>{
+    const prev=arr[i+1];
+    let tr='';
+    if(prev){const d=(h.weight-prev.weight).toFixed(1);const cls=d<0?'he-good':d>0?'he-bad':'he-neutral';const ar=d<0?'↓':d>0?'↑':'→';tr=`<span class="he-trend ${cls}">${ar} ${Math.abs(d)} kg</span>`;}
+    return `<div class="history-entry"><div class="he-date">${h.date}</div><div style="display:flex;align-items:center;gap:10px">${tr}<div class="he-weight">${h.weight} kg</div></div></div>`;
+  }).join('');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────────
+initDash();
+renderDays(1);
+initNutrition();
+renderHistory();
+</script>
+</body>
+</html>
